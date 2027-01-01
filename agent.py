@@ -45,7 +45,7 @@ def file_issue_via_connector(lead: Lead) -> str:
     gateway, repo = os.environ.get("CONNECTOR_GATEWAY"), os.environ.get("GITHUB_REPO")
     if not gateway:
         try:
-            out=subprocess.check_output(["sprite-env","connectors","find","github","--json"],text=True,timeout=20)
+            out=subprocess.check_output(["sprite-env","connectors","find","github"],text=True,timeout=20)
             d=json.loads(out)
             if d.get("match")=="connected":
                 gateway=d.get("connector",{}).get("gateway_base_url")
